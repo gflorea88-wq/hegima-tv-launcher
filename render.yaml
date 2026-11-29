@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: hegima-tv-launcher
+    runtime: static
+    staticPublishPath: .
