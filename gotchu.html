@@ -11,7 +11,11 @@ gotchu
 <script>
 document.addEventListener("keydown",function(e){
  var k=e.keyCode||e.which;
- if(k===8||k===461||k===10009||k===27){try{window.close();}catch(x){}}
+ if(k===8||k===461||k===10009||k===27){
+  e.preventDefault();
+  if(window.history.length>1)window.history.back();
+  else try{window.close();}catch(x){}
+ }
 });
 </script>
 </body></html>
