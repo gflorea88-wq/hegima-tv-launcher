@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Hegima Launcher</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1920px; height:1080px; overflow:hidden; background:#0b0e14;
+    font-family:-apple-system,"Segoe UI",Roboto,sans-serif; color:#e6edf3; }
+  #head { position:absolute; top:56px; left:96px; right:56px; display:flex;
+    justify-content:space-between; align-items:baseline; }
+  #brand { font-size:30px; letter-spacing:8px; font-weight:700; color:#8b949e; }
+  #brand b { color:#16a34a; }
+  #clock { font-size:30px; color:#8b949e; font-variant-numeric:tabular-nums; }
+  #grid { position:absolute; top:220px; left:96px; right:96px;
+    display:flex; flex-wrap:wrap; gap:36px; }
+  .tile { width:552px; height:280px; border-radius:28px; position:relative;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    transition:transform .18s ease-out, box-shadow .18s ease-out;
+    outline:4px solid transparent; outline-offset:6px; }
+  .tile .glyph { font-size:96px; font-weight:800; text-shadow:0 4px 24px rgba(0,0,0,.35); }
+  .tile .label { position:absolute; bottom:24px; left:32px; font-size:28px;
+    font-weight:600; text-shadow:0 2px 8px rgba(0,0,0,.4); }
+  .tile.focus { transform:scale(1.06); outline-color:#fff;
+    box-shadow:0 24px 64px rgba(0,0,0,.55); z-index:2; }
+  #hint { position:absolute; bottom:48px; left:0; right:0; text-align:center;
+    color:#5b636e; font-size:22px; }
+  .nflx { background:linear-gradient(135deg,#7f1d1d,#b91c1c); }
+  .dsny { background:linear-gradient(135deg,#0c1e5b,#2563eb); }
+  .ytb  { background:linear-gradient(135deg,#991b1b,#ef4444); }
+  .prmv { background:linear-gradient(135deg,#0e7490,#06b6d4); }
+  .twch { background:linear-gradient(135deg,#4c1d95,#8b5cf6); }
+  .gtch { background:linear-gradient(135deg,#14532d,#16a34a); }
+</style>
+</head>
+<body>
+<div id="head"><div id="brand">HEGIMA <b>TV</b></div><div id="clock"></div></div>
+<div id="grid">
+  <div class="tile nflx" data-url="https://www.netflix.com"><div class="glyph">N</div><div class="label">Netflix</div></div>
+  <div class="tile dsny" data-url="https://www.disneyplus.com"><div class="glyph">D+</div><div class="label">Disney+</div></div>
+  <div class="tile ytb"  data-url="https://www.youtube.com/tv"><div class="glyph">&#9654;</div><div class="label">YouTube</div></div>
+  <div class="tile prmv" data-url="https://www.primevideo.com"><div class="glyph">P</div><div class="label">Prime Video</div></div>
+  <div class="tile twch" data-url="https://www.twitch.tv"><div class="glyph">T</div><div class="label">Twitch</div></div>
+  <div class="tile gtch" data-url="gotchu"><div class="glyph">G</div><div class="label">gotchu</div></div>
+</div>
+<div id="hint">&#9664; &#9654; &#9650; &#9660; navigare &nbsp;&bull;&nbsp; OK deschide &nbsp;&bull;&nbsp; Back ie&#351;ire</div>
+<script>
+var COLS=3, row=0, col=0;
+var tiles=document.querySelectorAll(".tile");
+var ROWS=Math.ceil(tiles.length/COLS);
+function setFocus(r,c){
+  row=Math.max(0,Math.min(ROWS-1,r));
+  var maxCol=Math.min(COLS,tiles.length-row*COLS)-1;
+  col=Math.max(0,Math.min(maxCol,c));
+  for(var i=0;i<tiles.length;i++)tiles[i].className=tiles[i].className.replace(" focus","");
+  tiles[row*COLS+col].className+=" focus";
+}
+function tick(){
+  var d=new Date(),h=d.getHours(),m=d.getMinutes();
+  document.getElementById("clock").innerHTML=(h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+}
+document.addEventListener("keydown",function(e){
+  var k=e.keyCode||e.which;
+  if(k===37)setFocus(row,col-1);
+  else if(k===39)setFocus(row,col+1);
+  else if(k===38)setFocus(row-1,col);
+  else if(k===40)setFocus(row+1,col);
+  else if(k===13){var u=tiles[row*COLS+col].getAttribute("data-url");if(u)window.location.href=u;}
+  else if(k===8||k===461||k===10009||k===27){try{window.close();}catch(x){}}
+  else return;
+  e.preventDefault();
+});
+setFocus(0,0);tick();setInterval(tick,15000);
+</script>
+</body>
+</html>
